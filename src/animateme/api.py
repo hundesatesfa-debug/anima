@@ -255,6 +255,27 @@ def create_server(
                     )
                     self._json(202, result)
                     return
+                if path.startswith("/v1/productions/"):
+                    pieces = path.split("/")
+                    job_id = pieces[3] if len(pieces) > 3 else ""
+                    if path.endswith("/retry"):
+                        self._json(
+                            202,
+                            production_manager.retry(job_id),
+                        )
+                        return
+                    if path.endswith("/resume"):
+                        self._json(
+                            202,
+                            production_manager.resume(job_id),
+                        )
+                        return
+                    if path.endswith("/cancel"):
+                        self._json(
+                            200,
+                            production_manager.cancel(job_id),
+                        )
+                        return
                 if (
                     path.startswith("/v1/productions/")
                     and "/scenes/" in path

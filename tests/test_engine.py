@@ -5,6 +5,7 @@ from animateme.adapters import default_registry
 from animateme.errors import InputAdapterError
 from animateme.ir import AnimationDocument
 from animateme.validation import validate_document
+from animateme.render.blender_backend import _normalize_scene_frames
 
 
 ROOT = Path(__file__).parent.parent
@@ -34,6 +35,47 @@ class EngineTests(unittest.TestCase):
         document = AnimationDocument.from_dict({"title": "bad", "scenes": [{"id": "s", "duration": 0}]})
         issues = validate_document(document)
         self.assertTrue(any(issue.code == "INVALID_DURATION" for issue in issues))
+
+    def test_scene_frame_ranges_are_normalized_to_local_frames(self):
+        scene = {
+            "id": "scene_2",
+            "duration": 5,
+            "characters": [{
+                "actions": [{"type": "walk", "start": 121, "end": 240}]
+            }],
+            "cameras": [{
+                "keyframes": {
+                    "location": [
+                        {"frame": 121, "value": [0, 0, 0]},
+                        {"frame": 240, "value": [1, 0, 0]},
+                    ]
+                }
+            }],
+            "particles": [{"type": "rain", "start": 121, "end": 240}],
+            "effects": [{"type": "match", "start": 121, "end": 240}],
+        }
+        normalized = _normalize_scene_frames(
+            scene,
+            source_start=121,
+            source_fps=24,
+            target_fps=6,
+        )
+        self.assertEqual(
+            normalized["characters"][0]["actions"][0]["start"],
+            1,
+        )
+        self.assertEqual(
+            normalized["characters"][0]["actions"][0]["end"],
+            31,
+        )
+        self.assertEqual(
+            normalized["cameras"][0]["keyframes"]["location"][0]["frame"],
+            1,
+        )
+        self.assertEqual(
+            normalized["cameras"][0]["keyframes"]["location"][1]["frame"],
+            31,
+        )
 
 
 if __name__ == "__main__":

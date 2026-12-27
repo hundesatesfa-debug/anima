@@ -1,0 +1,32 @@
+{
+  "status": "procedural",
+  "assets": [
+    {
+      "id": "Boy",
+      "kind": "character",
+      "name": "Boy",
+      "description": "A young boy around 10 years old, wearing an oversized hooded raincoat. Expressive, melancholic face that shifts from despair to wonder.",
+      "rigging_requirements": ""
+    },
+    {
+      "id": "Kitten",
+      "kind": "character",
+      "name": "Kitten",
+      "description": "A small, shivering tabby kitten with wet fur and a bandaged or injured hind leg.",
+      "rigging_requirements": ""
+    },
+    {
+      "id": "Abandoned_City_Alley",
+      "kind": "environment",
+      "name": "Abandoned City Alley",
+      "description": "A narrow, decaying urban alleyway with rusted fire escapes, puddles reflecting neon grime, towering brutalist architecture, and heavy falling rain.",
+      "lighting": ""
+    },
+    {
+      "id": "fx",
+      "kind": "procedural",
+      "description": "fx"
+    }
+  ],
+  "warnings": []
+}

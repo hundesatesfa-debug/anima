@@ -105,9 +105,33 @@ class ProviderAssetGenerator(AssetGenerator):
         if config.capabilities.image_generation is not True: raise ProviderError("Selected model does not advertise image generation", issues=[EngineIssue("IMAGE_GENERATION_UNSUPPORTED", f"Provider {config.id!r} is not configured for image generation", hint="Choose a model with image_generation=true or keep assets procedural.")])
         root = Path(workspace).resolve() / "assets"; root.mkdir(parents=True, exist_ok=True); generated = []
         for index, item in enumerate(requirements):
-            asset_id = _safe_id(str(item.get("id", f"asset_{index + 1}"))); prompt = str(item.get("prompt", item.get("description", asset_id)))
+            if isinstance(item, dict):
+                asset_id = _safe_id(str(item.get("id", f"asset_{index + 1}")))
+                prompt = str(item.get("prompt", item.get("description", asset_id)))
+                style = str(item.get("style", ""))
+                license_name = str(item.get("license", "provider"))
+            else:
+                asset_id = _safe_id(str(item))
+                prompt = str(item)
+                style = ""
+                license_name = "provider"
             data = adapter.generate_image(config, api_key, prompt)
-            path = root / f"{asset_id}.png"; path.write_bytes(data); generated.append({"id": asset_id, "path": str(path.relative_to(Path(workspace).resolve())), "kind": "image"})
+            if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ProviderError("Image provider returned invalid PNG data", issues=[EngineIssue("INVALID_IMAGE_DATA", f"Provider {config.id!r} did not return a valid PNG")])
+            path = root / f"{asset_id}.png"; path.write_bytes(data); generated.append({
+                "id": asset_id,
+                "path": str(path.relative_to(Path(workspace).resolve())),
+                "kind": "image",
+                "provider": config.id,
+                "generation_prompt": prompt,
+                "style": style,
+                "dimensions": {"width": 1024, "height": 1024},
+                "license": license_name,
+                "validation_status": "valid",
+                "usage_references": [],
+            })
+        registry = root / "asset_registry.json"
+        registry.write_text(json.dumps({"status": "generated", "assets": generated}, indent=2), encoding="utf-8")
         return AssetGenerationResult("generated", generated)
 
 

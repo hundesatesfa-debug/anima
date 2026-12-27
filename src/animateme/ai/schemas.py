@@ -99,13 +99,23 @@ ANIMATION_IR_SCHEMA: dict[str, Any] = {
                                     "minItems": 1,
                                     "items": {
                                         "type": "OBJECT",
-                                        "required": ["type", "start", "end", "distance", "height"],
+                                        "required": ["type", "start", "end"],
                                         "properties": {
                                             "type": {"type": "STRING"},
                                             "start": {"type": "INTEGER"},
                                             "end": {"type": "INTEGER"},
                                             "distance": {"type": "NUMBER"},
                                             "height": {"type": "NUMBER"},
+                                            "intensity": {"type": "NUMBER"},
+                                            "transition": {"type": "NUMBER"},
+                                            "target": {"type": "STRING"},
+                                            "path": {
+                                                "type": "ARRAY",
+                                                "items": {"type": "OBJECT"},
+                                            },
+                                            "facial_expression": {
+                                                "type": "STRING"
+                                            },
                                         },
                                     },
                                 },
@@ -138,6 +148,8 @@ ANIMATION_IR_SCHEMA: dict[str, Any] = {
                                 "target": {"type": "STRING"},
                                 "keyframes": _KEYFRAMES_SCHEMA,
                                 "depth_of_field": {"type": "OBJECT"},
+                                "behavior": {"type": "STRING"},
+                                "metadata": {"type": "OBJECT"},
                             },
                         },
                     },
@@ -167,6 +179,10 @@ ANIMATION_IR_SCHEMA: dict[str, Any] = {
                                 "start": {"type": "NUMBER"},
                                 "volume": {"type": "NUMBER"},
                                 "kind": {"type": "STRING"},
+                                "end": {"type": "NUMBER"},
+                                "fade_in": {"type": "NUMBER"},
+                                "fade_out": {"type": "NUMBER"},
+                                "loop": {"type": "BOOLEAN"},
                             },
                         },
                     },
@@ -341,4 +357,40 @@ class Storyboard:
         scenes = list(value.get("scenes", []))
         if not scenes:
             raise ValueError("storyboard must contain at least one scene")
+        required_scene = {"id", "duration", "shots"}
+        required_shot = {
+            "id",
+            "scene_id",
+            "duration",
+            "characters",
+            "actions",
+            "camera",
+            "lighting",
+            "environment",
+            "effects",
+            "audio",
+            "emotional_purpose",
+            "transition",
+        }
+        for scene in scenes:
+            if not isinstance(scene, dict):
+                raise ValueError("storyboard scenes must be objects")
+            missing_scene = required_scene.difference(scene)
+            if missing_scene:
+                raise ValueError(
+                    "storyboard scene is missing "
+                    + ", ".join(sorted(missing_scene))
+                )
+            shots = scene.get("shots", [])
+            if not isinstance(shots, list) or not shots:
+                raise ValueError("storyboard scene must contain shots")
+            for shot in shots:
+                if not isinstance(shot, dict):
+                    raise ValueError("storyboard shots must be objects")
+                missing_shot = required_shot.difference(shot)
+                if missing_shot:
+                    raise ValueError(
+                        "storyboard shot is missing "
+                        + ", ".join(sorted(missing_shot))
+                    )
         return cls(str(value.get("title", "Untitled storyboard")), str(value.get("visual_style", "stylized 3D")), scenes)

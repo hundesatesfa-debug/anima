@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 import urllib.request
@@ -6,7 +7,8 @@ import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-from animateme.ai.production import ProductionManager, _parse_json, _project_title
+from animateme.ai.production import ProductionManager, _normalize_ai_document, _parse_json, _project_title
+from animateme.ai import production as production_module
 from animateme.ai.assets import ProceduralAssetGenerator
 from animateme.ai.providers import GeminiAdapter, ModelCapabilities, ProviderConfig, ProviderStore
 from animateme.errors import ProviderError
@@ -283,6 +285,43 @@ class AiLayerTests(unittest.TestCase):
             self.assertEqual(failed["error"], "actual backend failure")
             self.assertEqual(failed["request"]["prompt"], "The Last Light")
 
+    def test_production_state_save_retries_windows_replace_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = ProductionManager(
+                jobs_root=directory,
+                provider_store=ProviderStore(
+                    Path(directory) / "providers.json"
+                ),
+            )
+            real_replace = os.replace
+            attempts = 0
+
+            def replace_with_one_lock(source, destination):
+                nonlocal attempts
+                attempts += 1
+                if attempts == 1:
+                    raise PermissionError("transient Windows file lock")
+                return real_replace(source, destination)
+
+            with patch.object(
+                production_module.os,
+                "replace",
+                side_effect=replace_with_one_lock,
+            ), patch.object(production_module.time, "sleep"):
+                manager._save(
+                    {
+                        "job_id": "retry-save",
+                        "status": "running",
+                        "stage": "story",
+                    }
+                )
+
+            self.assertEqual(attempts, 2)
+            self.assertEqual(
+                manager.get("retry-save")["stage"],
+                "story",
+            )
+
     def test_provider_registry_capabilities_are_explicit(self):
         config = ProviderConfig.from_dict({"id": "x", "base_url": "https://example.test/v1", "model": "m", "capabilities": {"image_generation": True}})
         self.assertTrue(config.capabilities.image_generation)
@@ -290,6 +329,59 @@ class AiLayerTests(unittest.TestCase):
     def test_json_parser_accepts_markdown_fence_but_requires_object(self):
         self.assertEqual(_parse_json("```json\n{\"title\": \"ok\"}\n```"), {"title": "ok"})
         with self.assertRaises(json.JSONDecodeError): _parse_json("not json")
+
+    def test_ai_document_normalizes_known_effect_aliases(self):
+        document = {
+            "title": "Aliases",
+            "ir_version": "1.0",
+            "scenes": [{
+                "id": "scene",
+                "name": "Scene",
+                "duration": 1,
+                "characters": [{
+                    "id": "hero",
+                    "name": "Hero",
+                    "actions": [{"type": "walk", "start": 0, "end": 24}],
+                    "expressions": [{"type": "blink", "start": 0, "end": 12}],
+                }],
+                "cameras": [],
+                "lights": [],
+                "objects": [],
+                "audio": [],
+                "background": [0, 0, 0, 1],
+                "environment": {},
+                "effects": [
+                    {"type": "none", "start": 1, "end": 2, "description": "No effect"},
+                    {"type": "motion_blur", "start": 1, "end": 2, "description": "Motion blur"},
+                    {"type": "dust_kickup", "start": 0, "end": 24, "description": "Dust"},
+                ],
+            }],
+            "materials": [],
+            "assets": [],
+            "textures": [],
+            "render": {
+                "width": 320,
+                "height": 180,
+                "fps": 24,
+                "engine": "BLENDER_EEVEE_NEXT",
+                "samples": 16,
+                "output_format": "FFMPEG",
+                "codec": "H264",
+                "quality": "preview",
+                "motion_blur": False,
+                "transparent": False,
+            },
+            "metadata": {},
+        }
+        from animateme.ir import AnimationDocument
+
+        parsed = AnimationDocument.from_dict(document)
+        _normalize_ai_document(parsed)
+        self.assertTrue(parsed.render.motion_blur)
+        self.assertEqual(parsed.scenes[0].effects[0]["type"], "dust")
+        self.assertEqual(parsed.scenes[0].effects[0]["start"], 1)
+        self.assertEqual(parsed.scenes[0].characters[0].actions[0]["start"], 1)
+        self.assertEqual(parsed.scenes[0].characters[0].expressions[0]["start"], 1)
 
 
 if __name__ == "__main__": unittest.main()

@@ -1,0 +1,529 @@
+{
+  "job_id": "f33310240afb",
+  "status": "running",
+  "stage": "animation_code",
+  "progress": 38,
+  "request": {
+    "prompt": "A lonely boy walks through a dark abandoned city during heavy rain. He discovers an injured kitten inside a cardboard box. He lights a match to keep it warm. The match illuminates his face. Suddenly, hundreds of distant city windows illuminate, revealing that the city is not abandoned. End with a cinematic wide shot of the glowing city.",
+    "style": "cinematic 3D",
+    "duration": 20.0,
+    "aspect_ratio": "16:9",
+    "fps": 2,
+    "audio": {
+      "enabled": false
+    },
+    "width": 320,
+    "height": 180
+  },
+  "assignments": {
+    "story": "gemini",
+    "storyboard": "gemini",
+    "animation_code": "gemini"
+  },
+  "stages": {
+    "story": "complete",
+    "storyboard": "complete",
+    "assets": "complete",
+    "animation_code": "running"
+  },
+  "stage_details": {
+    "story": {
+      "status": "complete",
+      "started_at": "2026-12-27T12:42:52.719902+00:00",
+      "completed_at": "2026-12-27T12:42:56.101529+00:00"
+    },
+    "storyboard": {
+      "status": "complete",
+      "started_at": "2026-12-27T12:42:56.109304+00:00",
+      "completed_at": "2026-12-27T12:43:01.375639+00:00"
+    },
+    "assets": {
+      "status": "complete",
+      "started_at": "2026-12-27T12:43:01.383689+00:00",
+      "completed_at": "2026-12-27T12:43:01.411359+00:00"
+    },
+    "animation_code": {
+      "status": "running",
+      "started_at": "2026-12-27T12:43:01.415684+00:00",
+      "completed_at": null
+    }
+  },
+  "scene_status": {},
+  "issues": [],
+  "output": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-27T12:39:02.085354+00:00",
+  "updated_at": "2026-12-27T12:43:01.415916+00:00",
+  "title": "The Awakening City",
+  "story_plan": {
+    "title": "The Awakening City",
+    "logline": "A lonely boy in a dark, rain-soaked city finds an injured kitten and lights a match, unintentionally triggering a breathtaking wave of light across thousands of sleeping windows.",
+    "visual_style": "cinematic 3D with moody lighting, realistic rain particle simulations, volumetric fog, and high-contrast color grading transitioning from cold blues to warm ambers.",
+    "characters": [
+      {
+        "name": "Boy",
+        "description": "A young boy around 10 years old, wearing an oversized hooded raincoat. Expressive, melancholic face that shifts from despair to wonder.",
+        "rig_requirements": "Standard humanoid rig with facial blendshapes for emotional micro-expressions and hood physics interaction."
+      },
+      {
+        "name": "Kitten",
+        "description": "A small, shivering tabby kitten with wet fur and a bandaged or injured hind leg.",
+        "rig_requirements": "Quadruped rig with fur grooming simulation and procedural shivering controls."
+      }
+    ],
+    "environments": [
+      {
+        "name": "Abandoned City Alley",
+        "description": "A narrow, decaying urban alleyway with rusted fire escapes, puddles reflecting neon grime, towering brutalist architecture, and heavy falling rain.",
+        "prop_list": [
+          "Cardboard box",
+          "Matchbox and matches",
+          "Discarded trash and debris",
+          "Puddles with ripple simulations"
+        ]
+      }
+    ],
+    "story_beats": [
+      {
+        "timestamp": "00:00 - 00:05",
+        "description": "Medium tracking shot of the boy walking alone through the dark, rain-slicked alley. Heavy rain falls, splashing in puddles."
+      },
+      {
+        "timestamp": "00:05 - 00:09",
+        "description": "Close-up on the boy stopping as he notices a discarded cardboard box. He kneels down, peering inside with curiosity."
+      },
+      {
+        "timestamp": "00:09 - 00:13",
+        "description": "Inside the box POV: The injured kitten looks up weakly. The boy's hands enter frame, gently cupping around the kitten."
+      },
+      {
+        "timestamp": "00:13 - 00:16",
+        "description": "Extreme close-up on the boy's face as he strikes a match. The warm, flickering flame ignites, casting a golden glow on his features and reflecting in his eyes."
+      },
+      {
+        "timestamp": "00:16 - 00:18",
+        "description": "Medium-wide shot as the matchlight reflects outward. Suddenly, a distant window in a skyscraper lights up, followed instantly by hundreds more across the skyline."
+      },
+      {
+        "timestamp": "00:18 - 00:20",
+        "description": "Cinematic wide overhead shot of the massive city completely illuminated in a warm, pulsing grid of golden lights against the dark night and rain."
+      }
+    ],
+    "asset_requirements": [
+      "characters",
+      "environments",
+      "fx"
+    ],
+    "audio_plan": {
+      "enabled": false,
+      "notes": "Audio is disabled per user configuration."
+    }
+  },
+  "storyboard": {
+    "title": "The Awakening City",
+    "visual_style": "cinematic 3D with moody lighting, realistic rain particle simulations, volumetric fog, and high-contrast color grading transitioning from cold blues to warm ambers.",
+    "scenes": [
+      {
+        "id": "scene_1",
+        "title": "The Lonely Walk",
+        "description": "A young boy walks alone through a dark, rain-slicked alley in a seemingly abandoned city.",
+        "duration": 5.0,
+        "beginning": "The boy enters the frame walking steadily through heavy rain.",
+        "development": "He navigates past puddles reflecting the bleak, dark architecture.",
+        "ending": "He pauses as something catches his eye off-screen.",
+        "shots": [
+          {
+            "id": "shot_1_1",
+            "scene_id": "scene_1",
+            "description": "Medium tracking shot of the boy walking alone through the dark alley.",
+            "duration": 5.0,
+            "characters": [
+              "Boy"
+            ],
+            "actions": [
+              "Walking forward with a melancholic posture, head slightly bowed under his hood."
+            ],
+            "object_interactions": [
+              "Boots splashing in puddles"
+            ],
+            "camera": "Tracking shot, steadycam style",
+            "camera_position": [
+              0.0,
+              1.2,
+              -3.0
+            ],
+            "camera_target": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "lighting": "Cold blue moonlight, high-contrast shadows, volumetric fog",
+            "environment": "Abandoned City Alley",
+            "effects": "Heavy rain particle simulation, puddle ripple simulations",
+            "audio": "",
+            "emotional_purpose": "Establish isolation and the bleak atmosphere.",
+            "transition": "Cut to"
+          }
+        ]
+      },
+      {
+        "id": "scene_2",
+        "title": "The Discovery",
+        "description": "The boy stops to investigate a discarded cardboard box and discovers an injured kitten.",
+        "duration": 8.0,
+        "beginning": "The boy stops walking and kneels beside an old cardboard box.",
+        "development": "He looks inside, revealing a shivering kitten, and gently cups his hands around it.",
+        "ending": "He prepares to offer warmth.",
+        "shots": [
+          {
+            "id": "shot_2_1",
+            "scene_id": "scene_2",
+            "description": "Close-up on the boy stopping and kneeling down to peer into a cardboard box.",
+            "duration": 4.0,
+            "characters": [
+              "Boy"
+            ],
+            "actions": [
+              "Kneeling down, expression shifting from sorrow to mild curiosity."
+            ],
+            "object_interactions": [
+              "Cardboard box"
+            ],
+            "camera": "Close-up, eye level",
+            "camera_position": [
+              0.5,
+              0.8,
+              -1.0
+            ],
+            "camera_target": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "lighting": "Low-key cold lighting",
+            "environment": "Abandoned City Alley",
+            "effects": "Rain falling around the box",
+            "audio": "",
+            "emotional_purpose": "Introduce a spark of connection.",
+            "transition": "Cut to"
+          },
+          {
+            "id": "shot_2_2",
+            "scene_id": "scene_2",
+            "description": "POV from inside the box looking up at the boy as he reaches in.",
+            "duration": 4.0,
+            "characters": [
+              "Boy",
+              "Kitten"
+            ],
+            "actions": [
+              "Kitten looks up weakly, shivering. Boy's hands enter frame to cup the kitten."
+            ],
+            "object_interactions": [
+              "Cardboard box",
+              "Kitten"
+            ],
+            "camera": "POV, low angle looking up",
+            "camera_position": [
+              0.0,
+              0.1,
+              0.2
+            ],
+            "camera_target": [
+              0.0,
+              0.8,
+              -0.5
+            ],
+            "lighting": "Shadowy overhead light with rim light on the boy's hands",
+            "environment": "Abandoned City Alley",
+            "effects": "Subtle fur shivering simulation",
+            "audio": "",
+            "emotional_purpose": "Build empathy for the injured animal.",
+            "transition": "Cut to"
+          }
+        ]
+      },
+      {
+        "id": "scene_3",
+        "title": "The Spark",
+        "description": "The boy lights a match, illuminating his face and triggering a chain reaction across the city.",
+        "duration": 7.0,
+        "beginning": "Extreme close-up on the boy's face as he strikes a match.",
+        "development": "The flame ignites, casting a warm golden glow, which then triggers lights in distant skyscrapers.",
+        "ending": "Cinematic wide overhead view of the fully illuminated city.",
+        "shots": [
+          {
+            "id": "shot_3_1",
+            "scene_id": "scene_3",
+            "description": "Extreme close-up on the boy's face as he strikes and lights a match.",
+            "duration": 3.0,
+            "characters": [
+              "Boy"
+            ],
+            "actions": [
+              "Strikes a match, eyes widening in wonder as the flame catches."
+            ],
+            "object_interactions": [
+              "Match and matchbox"
+            ],
+            "camera": "Extreme close-up",
+            "camera_position": [
+              0.0,
+              1.4,
+              -0.4
+            ],
+            "camera_target": [
+              0.0,
+              1.4,
+              0.0
+            ],
+            "lighting": "Sudden intense warm amber key light from the match flame",
+            "environment": "Abandoned City Alley",
+            "effects": "Flame simulation, light reflection in eyes",
+            "audio": "",
+            "emotional_purpose": "Highlight the transition from cold despair to warm hope.",
+            "transition": "Cut to"
+          },
+          {
+            "id": "shot_3_2",
+            "scene_id": "scene_3",
+            "description": "Medium-wide shot as matchlight reflects outward, triggering distant windows to illuminate.",
+            "duration": 2.0,
+            "characters": [
+              "Boy"
+            ],
+            "actions": [
+              "Holding the match, looking up in shock as buildings around him light up."
+            ],
+            "object_interactions": [
+              "Match"
+            ],
+            "camera": "Medium-wide tracking pull back",
+            "camera_position": [
+              0.0,
+              2.0,
+              -4.0
+            ],
+            "camera_target": [
+              0.0,
+              1.5,
+              0.0
+            ],
+            "lighting": "Shift from cold blue to thousands of warm window lights turning on",
+            "environment": "Abandoned City Alley and surrounding skyscrapers",
+            "effects": "Cascading window illumination effect",
+            "audio": "",
+            "emotional_purpose": "Reveal the scale of the world and the magical consequence of the action.",
+            "transition": "Cut to"
+          },
+          {
+            "id": "shot_3_3",
+            "scene_id": "scene_3",
+            "description": "Cinematic wide overhead shot of the massive city completely illuminated.",
+            "duration": 2.0,
+            "characters": [],
+            "actions": [],
+            "object_interactions": [],
+            "camera": "Wide overhead drone shot",
+            "camera_position": [
+              0.0,
+              50.0,
+              -30.0
+            ],
+            "camera_target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lighting": "Warm pulsing grid of golden lights across the entire skyline",
+            "environment": "Massive urban cityscape at night",
+            "effects": "Rain catching the ambient golden glow, volumetric fog",
+            "audio": "",
+            "emotional_purpose": "Conclude with a breathtaking, awe-inspiring panoramic view.",
+            "transition": "Fade out"
+          }
+        ]
+      }
+    ]
+  },
+  "asset_generation": {
+    "status": "procedural",
+    "assets": [
+      {
+        "id": "Boy",
+        "kind": "character",
+        "name": "Boy",
+        "description": "A young boy around 10 years old, wearing an oversized hooded raincoat. Expressive, melancholic face that shifts from despair to wonder.",
+        "rigging_requirements": ""
+      },
+      {
+        "id": "Kitten",
+        "kind": "character",
+        "name": "Kitten",
+        "description": "A small, shivering tabby kitten with wet fur and a bandaged or injured hind leg.",
+        "rigging_requirements": ""
+      },
+      {
+        "id": "Abandoned_City_Alley",
+        "kind": "environment",
+        "name": "Abandoned City Alley",
+        "description": "A narrow, decaying urban alleyway with rusted fire escapes, puddles reflecting neon grime, towering brutalist architecture, and heavy falling rain.",
+        "lighting": ""
+      },
+      {
+        "id": "fx",
+        "kind": "procedural",
+        "description": "fx"
+      },
+      {
+        "id": "procedural_manifest",
+        "kind": "manifest",
+        "path": "assets\\procedural_manifest.json"
+      }
+    ],
+    "warnings": []
+  },
+  "repair_attempt": 1,
+  "repair_issues": [
+    {
+      "code": "INVALID_ACTION_FRAME_RANGE",
+      "message": "Action frame range 0-10 is invalid",
+      "path": "scenes[0].characters[0].actions[0]",
+      "severity": "error",
+      "hint": "Use start >= 1 and start < end <= 10."
+    },
+    {
+      "code": "INVALID_EXPRESSION_FRAME_RANGE",
+      "message": "Expression frame range 0-10 is invalid",
+      "path": "scenes[0].characters[0].expressions[0]",
+      "severity": "error"
+    },
+    {
+      "code": "INVALID_ACTION_FRAME_RANGE",
+      "message": "Action frame range 0-18 is invalid",
+      "path": "scenes[1].characters[0].actions[0]",
+      "severity": "error",
+      "hint": "Use start >= 1 and start < end <= 18."
+    },
+    {
+      "code": "INVALID_EXPRESSION_FRAME_RANGE",
+      "message": "Expression frame range 0-18 is invalid",
+      "path": "scenes[1].characters[0].expressions[0]",
+      "severity": "error"
+    },
+    {
+      "code": "INVALID_ACTION_FRAME_RANGE",
+      "message": "Action frame range 0-18 is invalid",
+      "path": "scenes[1].characters[1].actions[0]",
+      "severity": "error",
+      "hint": "Use start >= 1 and start < end <= 18."
+    },
+    {
+      "code": "INVALID_EXPRESSION_FRAME_RANGE",
+      "message": "Expression frame range 0-18 is invalid",
+      "path": "scenes[1].characters[1].expressions[0]",
+      "severity": "error"
+    },
+    {
+      "code": "INVALID_ACTION_FRAME_RANGE",
+      "message": "Action frame range 0-6 is invalid",
+      "path": "scenes[2].characters[0].actions[0]",
+      "severity": "error",
+      "hint": "Use start >= 1 and start < end <= 12."
+    },
+    {
+      "code": "INVALID_EXPRESSION_FRAME_RANGE",
+      "message": "Expression frame range 0-6 is invalid",
+      "path": "scenes[2].characters[0].expressions[0]",
+      "severity": "error"
+    },
+    {
+      "code": "MISSING_MATCH_EFFECT",
+      "message": "The match action has no generated effect",
+      "path": "scenes[0].effects",
+      "severity": "error",
+      "hint": "Add a match/flame effect with a frame range."
+    },
+    {
+      "code": "MISSING_WINDOW_EFFECT",
+      "message": "The window-lighting action has no generated effect",
+      "path": "scenes[0].effects",
+      "severity": "error",
+      "hint": "Add a window-lighting effect with a frame range."
+    },
+    {
+      "code": "NO_CAMERA_MOVEMENT",
+      "message": "Camera has no real location movement",
+      "path": "scenes[1].cameras[0].keyframes.location",
+      "severity": "error",
+      "hint": "Add at least two ordered location keyframes."
+    },
+    {
+      "code": "MISSING_MATCH_EFFECT",
+      "message": "The match action has no generated effect",
+      "path": "scenes[1].effects",
+      "severity": "error",
+      "hint": "Add a match/flame effect with a frame range."
+    },
+    {
+      "code": "MISSING_WINDOW_EFFECT",
+      "message": "The window-lighting action has no generated effect",
+      "path": "scenes[1].effects",
+      "severity": "error",
+      "hint": "Add a window-lighting effect with a frame range."
+    },
+    {
+      "code": "MISSING_RAIN_PARTICLES",
+      "message": "Rain requested by the story has no particle generation",
+      "path": "scenes[2].particles",
+      "severity": "error",
+      "hint": "Add a rain particle effect with count and frame range."
+    },
+    {
+      "code": "MISSING_MATCH_EFFECT",
+      "message": "The match action has no generated effect",
+      "path": "scenes[2].effects",
+      "severity": "error",
+      "hint": "Add a match/flame effect with a frame range."
+    },
+    {
+      "code": "MISSING_WINDOW_EFFECT",
+      "message": "The window-lighting action has no generated effect",
+      "path": "scenes[2].effects",
+      "severity": "error",
+      "hint": "Add a window-lighting effect with a frame range."
+    },
+    {
+      "code": "STORYBOARD_EFFECT_MISSING",
+      "message": "Storyboard effect 'Heavy rain particle system, water splashes' is missing from scene 'scene_01'",
+      "path": "storyboard.scenes[0].shots[0].effects",
+      "severity": "error"
+    },
+    {
+      "code": "STORYBOARD_EFFECT_MISSING",
+      "message": "Storyboard effect 'Rain falling' is missing from scene 'scene_02'",
+      "path": "storyboard.scenes[1].shots[0].effects",
+      "severity": "error"
+    },
+    {
+      "code": "STORYBOARD_EFFECT_MISSING",
+      "message": "Storyboard effect 'Rain falling' is missing from scene 'scene_02'",
+      "path": "storyboard.scenes[1].shots[1].effects",
+      "severity": "error"
+    },
+    {
+      "code": "STORYBOARD_EFFECT_MISSING",
+      "message": "Storyboard effect 'Match flame particle effect, sparks' is missing from scene 'scene_03'",
+      "path": "storyboard.scenes[2].shots[0].effects",
+      "severity": "error"
+    },
+    {
+      "code": "STORYBOARD_EFFECT_MISSING",
+      "message": "Storyboard effect 'Procedural window emission shaders activating, rain clearing slightly' is missing from scene 'scene_03'",
+      "path": "storyboard.scenes[2].shots[1].effects",
+      "severity": "error"
+    }
+  ],
+  "failed_stage": null,
+  "error": null
+}

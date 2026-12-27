@@ -27,6 +27,11 @@ def _tool(name: str, env_name: str, version_args: list[str]) -> ToolCapability:
             candidates.extend(Path(os.environ.get("LOCALAPPDATA", r"C:\Users\Public")).glob("Programs/Blender Foundation/Blender */blender.exe"))
         if name == "ffmpeg" and os.name == "nt":
             candidates.extend([Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "ffmpeg" / "bin" / "ffmpeg.exe", Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "chocolatey" / "bin" / "ffmpeg.exe"])
+        if name == "ffprobe":
+            candidates.extend([Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "ffmpeg" / "bin" / "ffprobe.exe", Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "chocolatey" / "bin" / "ffprobe.exe"])
+            ffmpeg = os.environ.get("ANIMATEME_FFMPEG")
+            if ffmpeg:
+                candidates.append(Path(ffmpeg).with_name("ffprobe.exe"))
         existing = next((path for path in candidates if path.is_file()), None)
         executable = str(existing) if existing else None
     if not executable:
@@ -40,4 +45,4 @@ def _tool(name: str, env_name: str, version_args: list[str]) -> ToolCapability:
 
 
 def detect_capabilities() -> dict[str, dict]:
-    return {"python": asdict(_tool("python", "ANIMATEME_PYTHON", ["--version"])), "blender": asdict(_tool("blender", "ANIMATEME_BLENDER", ["--version"])), "ffmpeg": asdict(_tool("ffmpeg", "ANIMATEME_FFMPEG", ["-version"]))}
+    return {"python": asdict(_tool("python", "ANIMATEME_PYTHON", ["--version"])), "blender": asdict(_tool("blender", "ANIMATEME_BLENDER", ["--version"])), "ffmpeg": asdict(_tool("ffmpeg", "ANIMATEME_FFMPEG", ["-version"])), "ffprobe": asdict(_tool("ffprobe", "ANIMATEME_FFPROBE", ["-version"]))}

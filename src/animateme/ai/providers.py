@@ -25,6 +25,11 @@ class ModelCapabilities:
     streaming: bool | None = None
     image_generation: bool | None = None
     video_generation: bool | None = None
+    story_generation: bool | None = None
+    storyboard_generation: bool | None = None
+    animation_planning: bool | None = None
+    music_generation: bool | None = None
+    sound_generation: bool | None = None
     max_context_tokens: int | None = None
 
 
@@ -88,6 +93,9 @@ class ProviderAdapter(ABC):
 
     def generate_image(self, config: ProviderConfig, api_key: str, prompt: str) -> bytes:
         raise ProviderError("This provider adapter does not implement image generation", issues=[EngineIssue("IMAGE_ADAPTER_UNAVAILABLE", f"Adapter {self.kind!r} has no image-generation implementation")])
+
+    def generate_audio(self, config: ProviderConfig, api_key: str, prompt: str) -> bytes:
+        raise ProviderError("This provider adapter does not implement audio generation", issues=[EngineIssue("AUDIO_ADAPTER_UNAVAILABLE", f"Adapter {self.kind!r} has no audio-generation implementation")])
 
     def complete_stream(self, config: ProviderConfig, api_key: str, messages: list[dict[str, str]], *, json_mode: bool = True, temperature: float = 0.2):
         """Yield text chunks; adapters without streaming fall back to one chunk."""

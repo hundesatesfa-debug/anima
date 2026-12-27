@@ -128,11 +128,13 @@ class CameraSpec:
     target: str | None = None
     keyframes: dict[str, list[Keyframe]] = field(default_factory=dict)
     depth_of_field: dict[str, Any] = field(default_factory=dict)
+    behavior: str = "tracking"
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "CameraSpec":
         keys = {channel: [Keyframe(int(i["frame"]), i["value"], i.get("interpolation", "BEZIER")) for i in frames] for channel, frames in value.get("keyframes", {}).items()}
-        return cls(str(value["id"]), Transform.from_dict(value.get("transform")), float(value.get("lens", 50)), value.get("target"), keys, dict(value.get("depth_of_field", {})))
+        return cls(str(value["id"]), Transform.from_dict(value.get("transform")), float(value.get("lens", 50)), value.get("target"), keys, dict(value.get("depth_of_field", {})), str(value.get("behavior", "tracking")), dict(value.get("metadata", {})))
 
 
 @dataclass
@@ -156,6 +158,10 @@ class AudioTrack:
     start: float = 0.0
     volume: float = 1.0
     kind: str = "music"
+    end: float | None = None
+    fade_in: float = 0.0
+    fade_out: float = 0.0
+    loop: bool = False
 
 
 @dataclass
@@ -186,7 +192,7 @@ class SceneSpec:
             str(value["id"]), str(value.get("name", value["id"])), float(value["duration"]),
             [ObjectSpec.from_dict(x) for x in value.get("objects", [])], [CharacterSpec.from_dict(x) for x in value.get("characters", [])],
             [CameraSpec.from_dict(x) for x in value.get("cameras", [])], [LightSpec.from_dict(x) for x in value.get("lights", [])],
-            [AudioTrack(str(x["id"]), str(x["path"]), float(x.get("start", 0)), float(x.get("volume", 1)), str(x.get("kind", "music"))) for x in value.get("audio", [])],
+            [AudioTrack(str(x["id"]), str(x["path"]), float(x.get("start", 0)), float(x.get("volume", 1)), str(x.get("kind", "music")), float(x["end"]) if x.get("end") is not None else None, float(x.get("fade_in", 0)), float(x.get("fade_out", 0)), bool(x.get("loop", False))) for x in value.get("audio", [])],
             background, dict(value.get("transition", {})), dict(value.get("environment", {})), list(value.get("physics", [])), list(value.get("particles", [])), list(value.get("events", [])), list(value.get("effects", [])), dict(value.get("metadata", {})),
         )
 
