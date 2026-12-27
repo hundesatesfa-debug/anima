@@ -1,0 +1,140 @@
+{
+  "ir_version": "1.0",
+  "title": "Minimal Render Integration Test",
+  "render": {
+    "width": 640,
+    "height": 360,
+    "fps": 24,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "quality": "preview",
+    "samples": 16,
+    "motion_blur": false
+  },
+  "materials": [
+    {
+      "name": "red_material",
+      "base_color": [0.9, 0.1, 0.1, 1.0],
+      "metallic": 0.3,
+      "roughness": 0.4
+    },
+    {
+      "name": "ground_material",
+      "base_color": [0.2, 0.3, 0.4, 1.0],
+      "metallic": 0.0,
+      "roughness": 0.9
+    }
+  ],
+  "scenes": [
+    {
+      "id": "test_scene",
+      "name": "Integration Test Scene",
+      "duration": 3.0,
+      "background": [0.05, 0.05, 0.1, 1.0],
+      "environment": {
+        "type": "studio",
+        "weather": "clear",
+        "description": "Simple 3D test environment",
+        "lighting": "three-point",
+        "elements": []
+      },
+      "objects": [
+        {
+          "id": "ground_plane",
+          "kind": "plane",
+          "transform": {
+            "location": [0, 0, 0],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          },
+          "dimensions": [10, 10, 1],
+          "material": "ground_material",
+          "visible": true,
+          "keyframes": {},
+          "metadata": {}
+        },
+        {
+          "id": "moving_cube",
+          "kind": "cube",
+          "transform": {
+            "location": [0, 0, 1],
+            "rotation": [0, 0, 0],
+            "scale": [1, 1, 1]
+          },
+          "dimensions": [1, 1, 1],
+          "material": "red_material",
+          "visible": true,
+          "keyframes": {
+            "location": [
+              {"frame": 1, "value": [-2, 0, 1], "interpolation": "BEZIER"},
+              {"frame": 72, "value": [2, 0, 1], "interpolation": "BEZIER"}
+            ],
+            "rotation": [
+              {"frame": 1, "value": [0, 0, 0], "interpolation": "BEZIER"},
+              {"frame": 72, "value": [0, 0, 3.14159], "interpolation": "BEZIER"}
+            ]
+          },
+          "metadata": {}
+        }
+      ],
+      "characters": [],
+      "cameras": [
+        {
+          "id": "main_camera",
+          "transform": {
+            "location": [5, -8, 4],
+            "rotation": [1.1, 0, 0.5],
+            "scale": [1, 1, 1]
+          },
+          "lens": 50,
+          "target": null,
+          "keyframes": {
+            "location": [
+              {"frame": 1, "value": [5, -8, 4], "interpolation": "BEZIER"},
+              {"frame": 72, "value": [3, -6, 3], "interpolation": "BEZIER"}
+            ]
+          },
+          "depth_of_field": {}
+        }
+      ],
+      "lights": [
+        {
+          "id": "key_light",
+          "kind": "AREA",
+          "transform": {
+            "location": [4, -4, 6],
+            "rotation": [0.8, 0.2, 0.3],
+            "scale": [1, 1, 1]
+          },
+          "color": [1.0, 1.0, 1.0],
+          "energy": 1000,
+          "size": 5
+        },
+        {
+          "id": "fill_light",
+          "kind": "AREA",
+          "transform": {
+            "location": [-3, -2, 4],
+            "rotation": [0.6, -0.3, 0],
+            "scale": [1, 1, 1]
+          },
+          "color": [0.8, 0.9, 1.0],
+          "energy": 400,
+          "size": 4
+        }
+      ],
+      "audio": [],
+      "transition": {},
+      "physics": [],
+      "particles": [],
+      "events": [],
+      "effects": [],
+      "metadata": {}
+    }
+  ],
+  "assets": [],
+  "textures": [],
+  "metadata": {
+    "test": "integration",
+    "purpose": "verify real Blender and FFmpeg execution"
+  }
+}

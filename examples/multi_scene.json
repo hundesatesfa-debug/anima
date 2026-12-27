@@ -1,0 +1,40 @@
+{
+  "ir_version": "1.0",
+  "title": "The Lantern Valley",
+  "render": {"width": 1280, "height": 720, "fps": 24, "engine": "BLENDER_EEVEE_NEXT", "quality": "preview", "samples": 32, "motion_blur": true},
+  "materials": [
+    {"name": "ground", "base_color": [0.08, 0.15, 0.10, 1], "roughness": 0.95},
+    {"name": "stone", "base_color": [0.22, 0.25, 0.30, 1], "roughness": 0.82},
+    {"name": "lantern", "base_color": [0.95, 0.35, 0.06, 1], "emission": [1, 0.06, 0.01, 1], "roughness": 0.28},
+    {"name": "gold", "base_color": [0.95, 0.58, 0.12, 1], "metallic": 0.72, "roughness": 0.22}
+  ],
+  "scenes": [
+    {
+      "id": "valley_dawn", "name": "Valley Dawn", "duration": 8, "background": [0.02, 0.035, 0.09, 1],
+      "objects": [
+        {"id": "ground", "kind": "plane", "transform": {"location": [0, 0, 0]}, "dimensions": [18, 18, 1], "material": "ground"},
+        {"id": "house", "kind": "building", "transform": {"location": [2, 3, 2]}, "dimensions": [2.5, 2, 2.5], "material": "stone"},
+        {"id": "rock_a", "kind": "sphere", "transform": {"location": [-3, 2, 0.5]}, "dimensions": [1.5, 1, 0.7], "material": "stone"},
+        {"id": "rock_b", "kind": "sphere", "transform": {"location": [-5, -1, 0.7]}, "dimensions": [2, 1.4, 0.8], "material": "stone"},
+        {"id": "lantern", "kind": "sphere", "transform": {"location": [0, 0, 3.5]}, "dimensions": [0.25, 0.25, 0.25], "material": "lantern", "keyframes": {"location": [{"frame": 1, "value": [0, 0, 3.5]}, {"frame": 192, "value": [0, 0, 4.2]}]}},
+        {"id": "title", "kind": "text", "transform": {"location": [-4, 2, 4.5], "rotation": [1.57, 0, 0]}, "dimensions": [0.7, 1, 1], "material": "gold", "metadata": {"text": "LANTERN VALLEY"}}
+      ],
+      "characters": [{"id": "mira", "name": "Mira", "style": "stylized", "color": [0.18, 0.42, 0.9, 1], "transform": {"location": [-2.2, 0, 0]}, "actions": [{"type": "walk", "start": 1, "end": 80, "distance": 3.2}, {"type": "wave", "start": 90, "end": 150}], "expressions": [{"type": "smile", "start": 72, "end": 160}]}],
+      "cameras": [{"id": "dawn_camera", "transform": {"location": [9, -13, 8], "rotation": [0.98, 0, 0.62]}, "lens": 48, "target": "mira", "keyframes": {"location": [{"frame": 1, "value": [9, -13, 8]}, {"frame": 192, "value": [6, -10, 5.8]}]}, "depth_of_field": {"enabled": true, "distance": 14, "fstop": 3.2}}],
+      "lights": [{"id": "sun", "kind": "SUN", "transform": {"location": [4, -5, 9], "rotation": [0.45, -0.3, -0.5]}, "energy": 2.2, "color": [1, 0.55, 0.32]}, {"id": "fill", "kind": "AREA", "transform": {"location": [-4, -3, 6], "rotation": [0.4, 0, -0.6]}, "energy": 900, "size": 6, "color": [0.25, 0.45, 1]}]
+    },
+    {
+      "id": "valley_night", "name": "Lantern Night", "duration": 8, "background": [0.005, 0.008, 0.03, 1],
+      "objects": [
+        {"id": "ground_night", "kind": "plane", "transform": {"location": [0, 0, 0]}, "dimensions": [18, 18, 1], "material": "ground"},
+        {"id": "tower", "kind": "building", "transform": {"location": [3, 2, 3]}, "dimensions": [1.8, 1.8, 4], "material": "stone"},
+        {"id": "lantern_night", "kind": "sphere", "transform": {"location": [3, 1.1, 5.1]}, "dimensions": [0.35, 0.35, 0.35], "material": "lantern", "keyframes": {"scale": [{"frame": 1, "value": [0.8, 0.8, 0.8]}, {"frame": 96, "value": [1.2, 1.2, 1.2]}, {"frame": 192, "value": [0.8, 0.8, 0.8]}]}},
+        {"id": "arch", "kind": "torus", "transform": {"location": [-1, 0, 3], "rotation": [1.57, 0, 0]}, "dimensions": [2.5, 2.5, 1], "material": "gold"}
+      ],
+      "characters": [{"id": "mira_night", "name": "Mira", "style": "stylized", "color": [0.18, 0.42, 0.9, 1], "transform": {"location": [-3, 0, 0]}, "actions": [{"type": "jump", "start": 36, "end": 84, "height": 1.3}, {"type": "gesture", "start": 100, "end": 170}], "expressions": [{"type": "happy", "start": 40, "end": 180}]}],
+      "cameras": [{"id": "night_camera", "transform": {"location": [10, -14, 7], "rotation": [0.95, 0, 0.62]}, "lens": 52, "target": "mira_night", "keyframes": {"location": [{"frame": 1, "value": [10, -14, 7]}, {"frame": 192, "value": [5, -8, 4.8]}]}}],
+      "lights": [{"id": "moon", "kind": "AREA", "transform": {"location": [-5, -4, 10], "rotation": [0.2, 0.4, -0.4]}, "energy": 650, "size": 8, "color": [0.16, 0.24, 1]}, {"id": "lantern_light", "kind": "POINT", "transform": {"location": [3, 1, 5]}, "energy": 800, "color": [1, 0.12, 0.02]}],
+      "transition": {"type": "crossfade", "duration": 0.75}
+    }
+  ]
+}
